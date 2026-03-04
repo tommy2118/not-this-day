@@ -1,0 +1,180 @@
+/* =============================================================================
+   TAILWIND CSS 4.x ENTRY POINT
+   ============================================================================= */
+
+@import "tailwindcss";
+
+/* =============================================================================
+   SOURCE PATHS
+   ============================================================================= */
+
+@source "../../../src/**/*.njk";
+@source "../../../src/**/*.md";
+@source "../../../src/**/*.html";
+
+/* =============================================================================
+   THEME CONFIGURATION — Warm Darkness
+   ============================================================================= */
+
+@theme {
+  /* Colors */
+  --color-bg-deep: #1A1714;
+  --color-bg-surface: #242019;
+  --color-text-primary: #E8E0D4;
+  --color-text-secondary: #A89B8A;
+  --color-accent-amber: #C9933A;
+  --color-accent-amber-dim: #8B6B2A;
+  --color-accent-ember: #7A3B2E;
+
+  /* Fonts */
+  --font-display: "Cormorant Garamond", "Georgia", serif;
+  --font-body: "Lora", "Georgia", serif;
+}
+
+/* =============================================================================
+   BASE STYLES
+   ============================================================================= */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-amber);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-accent-amber-dim);
+    color: var(--color-text-primary);
+  }
+}
+
+/* =============================================================================
+   ESSAY COMPONENTS
+   ============================================================================= */
+
+@layer components {
+  /* Essay section — each narrative block */
+  .essay-section {
+    @apply max-w-2xl mx-auto px-6 md:px-8;
+  }
+
+  .essay-section p {
+    @apply font-body text-lg md:text-xl leading-relaxed mb-6 md:mb-8 text-text-primary;
+  }
+
+  /* Standalone lines — emotional punches */
+  .essay-standalone {
+    @apply max-w-2xl mx-auto px-6 md:px-8 py-4 md:py-6;
+    @apply font-display text-2xl md:text-3xl lg:text-4xl font-light;
+    @apply text-accent-amber text-center;
+    @apply leading-snug;
+  }
+
+  /* Section dividers */
+  .essay-divider {
+    @apply my-16 md:my-24 flex justify-center;
+  }
+
+  .essay-divider::after {
+    content: "";
+    display: block;
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--color-accent-ember),
+      transparent
+    );
+  }
+}
+
+/* =============================================================================
+   READING PROGRESS BAR
+   ============================================================================= */
+
+@layer utilities {
+  .reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: var(--color-accent-amber);
+    z-index: 9999;
+    transition: width 0.1s;
+  }
+}
+
+/* =============================================================================
+   SCROLL ANIMATIONS
+   ============================================================================= */
+
+@layer utilities {
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+
+  .animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =============================================================================
+   ACCESSIBILITY: REDUCED MOTION
+   ============================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =============================================================================
+   PRINT STYLES
+   ============================================================================= */
+
+@media print {
+  nav, footer, .reading-progress,
+  button, [data-controller] {
+    display: none !important;
+  }
+
+  body, main, article {
+    background: white !important;
+    color: #1a1a1a !important;
+  }
+
+  .essay-standalone {
+    color: #1a1a1a !important;
+    font-weight: 600 !important;
+  }
+
+  .essay-divider::after {
+    background: #ccc !important;
+  }
+
+  h1, h2, h3, h4 {
+    page-break-after: avoid;
+  }
+
+  p, li, blockquote {
+    orphans: 3;
+    widows: 3;
+  }
+}

@@ -1,0 +1,24 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{ title }}{% if title %} | {% endif %}{{ site.name }}</title>
+<meta name="description" content="{{ description | default(site.description) }}">
+
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+
+<meta property="og:title" content="{{ og_title | default(title) | default(site.name) }}">
+<meta property="og:description" content="{{ og_description | default(description) | default(site.description) }}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ og_title | default(title) | default(site.name) }}">
+<meta name="twitter:description" content="{{ og_description | default(description) | default(site.description) }}">
+
+<meta name="theme-color" content="{{ site.theme.color | default('#1A1714') }}">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | url }}">

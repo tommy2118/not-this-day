@@ -1,0 +1,13 @@
+{
+  "name": "Not This Day",
+  "title": "A Personal Essay",
+  "description": "A raw, honest essay about near-death experiences, loss, faith, and resilience.",
+  "url": "https://tommy2118.github.io/not-this-day",
+  "author": {
+    "name": "Tommy Caruso"
+  },
+  "language": "en",
+  "theme": {
+    "color": "#1A1714"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "not-this-day",
+  "version": "1.0.0",
+  "description": "Not This Day — A personal essay by Tommy Caruso",
+  "type": "module",
+  "scripts": {
+    "dev": "eleventy --serve --watch",
+    "build": "NODE_ENV=production eleventy",
+    "clean": "rm -rf dist"
+  },
+  "author": "Tommy Caruso",
+  "license": "MIT",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.0",
+    "@hotwired/stimulus": "^3.2.0",
+    "@tailwindcss/postcss": "^4.1.0",
+    "cssnano": "^7.0.0",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^4.1.0"
+  }
+}
